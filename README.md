@@ -77,9 +77,22 @@ python -m unittest
 
 ## Results Summary
 
-Both departments show classes 8 and 13 as significant motifs
-(Z > 2). See the console output and `motif_chart.png` for the full
-tables and the grouped bar chart.
+Department 9 (Department A) has 32 members and 146 internal emails,
+while department 8 (Department B) is smaller but much denser: 19
+members with 134 internal emails. Despite the density difference,
+both departments share the same two significant motifs: class 8 and
+class 13 (canonical codes 23 and 63). Class 13 is the fully mutual
+triad - all three members email each other in both directions - and
+class 8 is a dense reciprocal pattern built around mutual edges.
+Their strong positive Z-scores (dept 9: Z = 13.1 and 9.7; dept 8:
+Z = 2.8 and 3.3) mean tight reciprocal clusters occur far more often
+than degree-preserving random graphs predict. In practice, members of
+both departments tend to reply to each other, forming close-knit
+discussion groups rather than broadcasting one-way announcements.
+Meanwhile most sparse one-directional classes are anti-motifs, so
+email in these departments flows in reciprocal exchanges, not
+one-way chains. See the console output and `motif_chart.png` for the
+full tables and the grouped bar chart.
 
 ## Contributions
 
