@@ -80,6 +80,17 @@ def triad_class(a, b, c, adj):
     return CODE_TO_CLASS.get(best, 0)
 
 
+def triad_example():
+ adj = {"a": {"b", "c"}, "b": {"c"}, "c": set()}
+ print("Example triad edges: a->b, a->c, b->c")
+ import itertools
+ for perm in itertools.permutations(("a", "b", "c")):
+ code = triad_code(perm, adj)
+ print(" order %s -> 6-bit code %s (%d)" % (perm, format(code, "06b"), code))
+ print(" canonical code = min over permutations")
+ print(" triad_class =", triad_class("a", "b", "c", ad
+
+
 def count_triads(nodes, edges):
     adj = defaultdict(set)
     neighbors = defaultdict(set)
