@@ -90,14 +90,14 @@ def triad_class(a, b, c, adj):
 
 
 def triad_example():
- adj = {"a": {"b", "c"}, "b": {"c"}, "c": set()}
- print("Example triad edges: a->b, a->c, b->c")
- import itertools
- for perm in itertools.permutations(("a", "b", "c")):
- code = triad_code(perm, adj)
- print(" order %s -> 6-bit code %s (%d)" % (perm, format(code, "06b"), code))
- print(" canonical code = min over permutations")
- print(" triad_class =", triad_class("a", "b", "c", ad
+    adj = {"a": {"b", "c"}, "b": {"c"}, "c": set()}
+    print("Example triad edges: a->b, a->c, b->c")
+    import itertools
+    for perm in itertools.permutations(("a", "b", "c")):
+        code = triad_code(perm, adj)
+        print(" order %s -> 6-bit code %s (%d)" % (perm, format(code, "06b"), code))
+    print(" canonical code = min over permutations")
+    print(" triad_class =", triad_class("a", "b", "c", adj))
 
 
 def count_triads(nodes, edges):
@@ -123,26 +123,30 @@ def count_triads(nodes, edges):
     return counts[1:]
 
 
-def randomize(edges, attempts, rng):
+def randomize(edges, attempts, seed):
+    rng = random.Random(seed)
     edge_list = list(edges)
-    edge_set = set(edges)
+    edge_set = set(edge_list)
+
     for _ in range(attempts):
-        i = rng.randrange(len(edge_list))
-        j = rng.randrange(len(edge_list))
+        i, j = rng.sample(range(len(edge_list)), 2)
         a, b = edge_list[i]
         c, d = edge_list[j]
+
         if a == d or c == b:
             continue
         if (a, d) in edge_set or (c, b) in edge_set:
             continue
-        edge_set.discard((a, b))
-        edge_set.discard((c, d))
+
+        edge_set.remove((a, b))
+        edge_set.remove((c, d))
         edge_set.add((a, d))
         edge_set.add((c, b))
+
         edge_list[i] = (a, d)
         edge_list[j] = (c, b)
-    return edge_list
 
+    return edge_list
 
 def check_degrees_preserved(original, randomized):
     def degrees(edge_list):
@@ -211,10 +215,9 @@ def main():
         print(" ", observed)
 
         attempts = SWAP_FACTOR * len(sub_edges)
-        rng = random.Random(SEED)
         random_counts = []
-        for _ in range(NUM_RANDOM):
-            rand_edges = randomize(sub_edges, attempts, rng)
+        for random_index in range(NUM_RANDOM):
+            rand_edges = randomize(sub_edges, attempts, SEED + random_index)
             check_degrees_preserved(sub_edges, rand_edges)
             random_counts.append(count_triads(nodes, rand_edges))
 

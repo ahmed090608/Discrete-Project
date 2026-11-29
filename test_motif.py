@@ -19,7 +19,7 @@ class MotifTests(unittest.TestCase):
     def test_randomize_preserves_degrees_and_simple_edges(self):
         edges = {(0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (2, 0)}
 
-        randomized = randomize(edges, 100, random.Random(42))
+        randomized = randomize(edges, 100, 42)
 
         check_degrees_preserved(edges, randomized)
         self.assertEqual(len(randomized), len(set(randomized)))
