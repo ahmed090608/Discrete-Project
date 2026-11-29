@@ -102,9 +102,11 @@ full tables and the grouped bar chart.
   (`motif.py`), README.
 - **Syed Harun Pirzada (25i-0600):** triad encoding and canonical
   classification (`triad_class`), connected-triad counting logic.
-- **Awkash (25i-3205):** null-model randomization (`randomize`,
-  double-edge swaps), degree-preservation verification, Z-score
-  computation.
+- **Awkash (25i-3205):** corrected the seeded double-edge
+  randomization function (`randomize`), ensuring both edges are
+  correctly updated after each accepted swap; updated the main
+  pipeline and unit tests to use integer seeds; tested degree
+  preservation and simple-graph constraints.
 - **Hammad Haider (25p-3021):** added unit tests and fixed relative
   dataset lookup; results analysis, chart generation, video
   presentation, interpretation of department differences.
