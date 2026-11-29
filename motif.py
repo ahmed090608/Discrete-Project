@@ -51,6 +51,11 @@ def induced_subgraph(nodes, edges):
     sub_edges = {(u, v) for u, v in edges if u in node_set and v in node_set}
     return sorted(node_set), sorted(sub_edges)
 
+#triad code:
+# Encode the 3 nodes (in the given order x0, x1, x2) as a 6-bit number.
+# Each bit is 1 if that directed edge exists:
+# bit0 = x0->x1, bit1 = x0->x2, bit2 = x1->x0,
+# bit3 = x1->x2, bit4 = x2->x0, bit5 = x2->x1
 
 def triad_code(order, adj):
     x0, x1, x2 = order
@@ -69,6 +74,10 @@ def triad_code(order, adj):
         code |= 32
     return code
 
+#triad class:
+# Return the canonical class of a triad: the smallest 6-bit code over all
+# 6 orderings of (a, b, c). Triads with the same shape but different node
+# labels get the same class, so isomorphic triads are counted together.
 
 def triad_class(a, b, c, adj):
     import itertools
