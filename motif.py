@@ -217,7 +217,7 @@ def main():
         antimotifs = [i + 1 for i, x in enumerate(z) if x < -2]
         print(f"  Motifs (Z>2): {motifs}")
         print(f"  Anti-motifs (Z<-2): {antimotifs}")
-
+    triad_example()
     plot_results(results)
     print("\nChart saved to motif_chart.png")
 
