@@ -100,8 +100,10 @@ full tables and the grouped bar chart.
   data loading and cleaning, induced subgraph construction, top-20
   department ranking, parameter derivation, main pipeline
   (`motif.py`), README.
-- **Syed Harun Pirzada (25i-0600):** triad encoding and canonical
-  classification (`triad_class`), connected-triad counting logic.
+- **Syed Harun Pirzada (25i-0600):**triad encoding, triad class, and 
+  canonical classification (`triad_code`, `triad_class`), connected-triad 
+  counting (`count_triads`), Z-score calculation, and the hand-worked 
+  triad example for T3 (`triad_example`).
 - **Awkash (25i-3205):** corrected the seeded double-edge
   randomization function (`randomize`), ensuring both edges are
   correctly updated after each accepted swap; updated the main
